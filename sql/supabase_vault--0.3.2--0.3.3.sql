@@ -1,8 +1,18 @@
-CREATE OR REPLACE FUNCTION vault.create_secret(new_secret text
-                                  , new_name text = CAST(NULL AS text)
-                                  , new_description text = CAST('' AS text)
-                                  , new_key_id uuid = CAST(NULL AS uuid))
-RETURNS uuid
+CREATE OR REPLACE FUNCTION vault._crypto_aead_det_encrypt(message pg_catalog.bytea
+                                             , additional pg_catalog.bytea
+                                             , key_id pg_catalog.int8
+                                             , context pg_catalog.bytea = CAST('\x7067736f6469756d' AS pg_catalog.bytea)
+                                             , nonce pg_catalog.bytea = CAST(NULL AS pg_catalog.bytea))
+RETURNS pg_catalog.bytea
+LANGUAGE c IMMUTABLE AS '$libdir/supabase_vault'
+                      , 'pgsodium_crypto_aead_det_encrypt_by_id';
+
+
+CREATE OR REPLACE FUNCTION vault.create_secret(new_secret pg_catalog.text
+                                  , new_name pg_catalog.text = CAST(NULL AS pg_catalog.text)
+                                  , new_description pg_catalog.text = CAST('' AS pg_catalog.text)
+                                  , new_key_id pg_catalog.uuid = CAST(NULL AS pg_catalog.uuid))
+RETURNS pg_catalog.uuid
 LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pg_catalog', 'pg_temp'
 AS $$
 DECLARE
@@ -29,12 +39,12 @@ END
 $$;
 
 
-CREATE OR REPLACE FUNCTION vault.update_secret(secret_id uuid
-                                  , new_secret text = CAST(NULL AS text)
-                                  , new_name text = CAST(NULL AS text)
-                                  , new_description text = CAST(NULL AS text)
-                                  , new_key_id uuid = CAST(NULL AS uuid))
-RETURNS void
+CREATE OR REPLACE FUNCTION vault.update_secret(secret_id pg_catalog.uuid
+                                  , new_secret pg_catalog.text = CAST(NULL AS pg_catalog.text)
+                                  , new_name pg_catalog.text = CAST(NULL AS pg_catalog.text)
+                                  , new_description pg_catalog.text = CAST(NULL AS pg_catalog.text)
+                                  , new_key_id pg_catalog.uuid = CAST(NULL AS pg_catalog.uuid))
+RETURNS pg_catalog.void
 LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'pg_catalog', 'pg_temp'
 AS $$
 BEGIN

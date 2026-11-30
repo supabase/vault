@@ -1,0 +1,37 @@
+{
+  "$schema": "https://pg-language-server.com/0.28.2-devel/schema.json",
+  "extends": [],
+  "vcs": {
+    "enabled": false,
+    "clientKind": "git",
+    "useIgnoreFile": false
+  },
+  "files": {
+    "ignore": []
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": false,
+      "requireFunctionSchema": "error",
+      "requireOperatorSchema": "error",
+      "requireRelationSchema": "error",
+      "requireTypeSchema": "error"
+    }
+  },
+  "splinter": {
+    "enabled": false
+  },
+  "format": {
+    "enabled": false
+  },
+  "pglinter": {
+    "enabled": false
+  },
+  "typecheck": {
+    "enabled": false
+  },
+  "plpgsqlCheck": {
+    "enabled": false
+  }
+}
