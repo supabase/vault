@@ -154,9 +154,9 @@ FROM
     OFFSET 0
 ) ss
 ORDER BY (pcf).functionid::regprocedure::text, (pcf).lineno;
-                  functionid                   | lineno | statement | sqlstate |            message            | detail | hint |     level     | position | query | context 
------------------------------------------------+--------+-----------+----------+-------------------------------+--------+------+---------------+----------+-------+---------
- vault.create_secret(text,text,text,uuid)      |        |           | 00000    | unused parameter "new_key_id" |        |      | warning extra |          |       | 
- vault.update_secret(uuid,text,text,text,uuid) |        |           | 00000    | unused parameter "new_key_id" |        |      | warning extra |          |       | 
+                     functionid                     | lineno | statement | sqlstate |            message            | detail | hint |     level     | position | query | context 
+----------------------------------------------------+--------+-----------+----------+-------------------------------+--------+------+---------------+----------+-------+---------
+ vault.create_secret(text,text,text,uuid,text)      |        |           | 00000    | unused parameter "new_key_id" |        |      | warning extra |          |       | 
+ vault.update_secret(uuid,text,text,text,uuid,text) |        |           | 00000    | unused parameter "new_key_id" |        |      | warning extra |          |       | 
 (2 rows)
 
