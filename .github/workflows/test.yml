@@ -12,7 +12,7 @@ on:
 jobs:
 
   common-extension-workflows:
-    uses: supabase/xpg/.github/workflows/reusable_extension_ci.yml@c84a9bd97d85502a82c0d6ea93540f8428883b3b
+    uses: supabase/xpg/.github/workflows/reusable_extension_ci.yml@38ae9f7905b6dee0428d78a243d702d8ddc73cb0 # v2.9.0
     with:
       linux-runner: blacksmith-4vcpu-ubuntu-2404
       macos-runner: blacksmith-6vcpu-macos-26
