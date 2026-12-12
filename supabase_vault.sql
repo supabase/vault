@@ -2,16 +2,22 @@ CREATE SCHEMA vault;
 
 ALTER SCHEMA vault OWNER TO postgres;
 
+CREATE TYPE vault.ciphers AS ENUM ('x-chacha-20'
+                                 , 'aes-256-gcm');
+
+ALTER TYPE vault.ciphers OWNER TO postgres;
+
 CREATE FUNCTION vault._crypto_aead_det_decrypt(message bytea
                                              , additional bytea
                                              , key_id bigint
                                              , context bytea = CAST('\x7067736f6469756d' AS bytea)
-                                             , nonce bytea = CAST(NULL AS bytea))
+                                             , nonce bytea = CAST(NULL AS bytea)
+                                             , cipher vault.ciphers = CAST('aes-256-gcm' AS vault.ciphers))
 RETURNS bytea
 LANGUAGE c IMMUTABLE AS '$libdir/supabase_vault'
                       , 'pgsodium_crypto_aead_det_decrypt_by_id';
 
-ALTER FUNCTION vault._crypto_aead_det_decrypt (message bytea, additional bytea, key_id bigint, context bytea, nonce bytea) OWNER TO postgres;
+ALTER FUNCTION vault._crypto_aead_det_decrypt (message bytea, additional bytea, key_id bigint, context bytea, nonce bytea, cipher vault.ciphers) OWNER TO postgres;
 
 CREATE FUNCTION vault._crypto_aead_det_encrypt(message bytea
                                              , additional bytea
@@ -97,11 +103,11 @@ GRANT USAGE
   WITH GRANT OPTION;
 
 REVOKE ALL PRIVILEGES
-  ON FUNCTION vault._crypto_aead_det_decrypt (message bytea, additional bytea, key_id bigint, context bytea, nonce bytea)
+  ON FUNCTION vault._crypto_aead_det_decrypt (message bytea, additional bytea, key_id bigint, context bytea, nonce bytea, cipher vault.ciphers)
   FROM PUBLIC;
 
 GRANT ALL PRIVILEGES
-  ON FUNCTION vault._crypto_aead_det_decrypt (message bytea, additional bytea, key_id bigint, context bytea, nonce bytea)
+  ON FUNCTION vault._crypto_aead_det_decrypt (message bytea, additional bytea, key_id bigint, context bytea, nonce bytea, cipher vault.ciphers)
   TO bob
   WITH GRANT OPTION;
 
